@@ -1,0 +1,194 @@
+/* Aqui definimos as variáveis de cores (tipo uma paleta de cores personalizada) */
+:root {
+  --bg: #0f172a;           /* Cor de fundo principal */
+  --card: #111827;         /* Cor do cartão do jogo */
+  --ink: #e5e7eb;          /* Cor do texto principal */
+  --muted: #9ca3af;        /* Cor do texto secundário */
+  --accent: #22c55e;       /* Cor de destaque (verde) */
+  --o: #60a5fa;            /* Cor do jogador O (azul) */
+  --x: #f87171;            /* Cor do jogador X (vermelho) */
+  --line: #1f2937;         /* Cor das linhas do tabuleiro */
+}
+
+/* Faz com que todos os elementos respeitem as dimensões definidas (incluindo bordas e preenchimentos) */
+* { box-sizing: border-box; }
+
+/* Estilos gerais da página */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, sans-serif;  /* Fonte padrão do sistema */
+  /* Cria um gradiente radial bonito para o fundo */
+  background: radial-gradient(1200px 800px at 20% 10%, #111827 0%, var(--bg) 60%);
+  color: var(--ink);  /* Usa a variável de cor do texto */
+}
+
+/* Container principal que centraliza o jogo na tela */
+.wrapper {
+  min-height: 100%;
+  display: grid;
+  place-items: center;  /* Centraliza tudo horizontal e verticalmente */
+  padding: 24px;        /* Espaçamento interno */
+}
+
+/* Cartão que contém todo o jogo */
+.card {
+  max-width: 520px;     /* Largura máxima do cartão */
+  /* Cria uma cor misturando a cor base com um pouco de preto */
+  background: color-mix(in oklab, var(--card) 88%, black 12%);
+  border: 1px solid #1f2937;
+  border-radius: 20px;  /* Cantos arredondados */
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);  /* Sombra suave */
+  padding: 24px;        /* Espaçamento interno */
+}
+
+/* Estilo do título principal */
+h1 { 
+  margin: 0 0 6px; 
+  /* Tamanho responsivo que se adapta à tela */
+  font-size: clamp(24px, 4vw, 32px); 
+}
+
+/* Subtítulo com cor mais suave */
+.subtitle { 
+  color: var(--muted); 
+  margin-bottom: 18px; 
+}
+
+/* Área de status do jogo (vez do jogador, placar) */
+.status {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  gap: 12px; 
+  margin: 12px 0 18px;
+  padding: 12px 14px; 
+  border: 1px dashed #334155;  /* Borda tracejada */
+  border-radius: 14px;
+  background: #0b1220; 
+  font-size: 15px;
+}
+
+/* Elementos de legenda (texto + chip colorido) */
+.legend { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  color: var(--muted); 
+}
+
+/* Chip colorido que mostra X ou O */
+.chip { 
+  padding: 2px 8px; 
+  border-radius: 999px;  /* Forma arredondada (cápsula) */
+  border: 1px solid #374151; 
+}
+
+/* Estilo específico para o chip do X */
+.chip.x { 
+  color: var(--x); 
+  /* Mistura a cor base com preto para a borda */
+  border-color: color-mix(in oklab, var(--x), black 40%); 
+}
+
+/* Estilo específico para o chip do O */
+.chip.o { 
+  color: var(--o); 
+  border-color: color-mix(in oklab, var(--o), black 40%); 
+}
+
+/* Tabuleiro do jogo - a parte mais importante! */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 3 colunas de tamanho igual */
+  gap: 8px;  /* Espaço entre as células */
+  padding: 14px; 
+  border-radius: 16px; 
+  border: 1px solid #1f2937;
+  /* Cria as linhas do tabuleiro usando gradientes (truque esperto!) */
+  background:
+    linear-gradient(var(--line), var(--line)) 0 33.33%/100% 2px no-repeat,  /* Linha horizontal superior */
+    linear-gradient(var(--line), var(--line)) 0 66.66%/100% 2px no-repeat,  /* Linha horizontal inferior */
+    linear-gradient(90deg, var(--line), var(--line)) 33.33% 0/2px 100% no-repeat,  /* Linha vertical esquerda */
+    linear-gradient(90deg, var(--line), var(--line)) 66.66% 0/2px 100% no-repeat;  /* Linha vertical direita */
+}
+
+/* Cada célula do tabuleiro */
+.cell {
+  aspect-ratio: 1/1;  /* Mantém proporção quadrada */
+  background: #0b1220;
+  border: 1px solid #1f2937;
+  border-radius: 14px;
+  /* Tamanho de fonte responsivo */
+  font-size: clamp(36px, 8vw, 64px);
+  font-weight: 700;
+  display: grid; 
+  place-items: center;  /* Centraliza o conteúdo (X ou O) */
+  cursor: pointer;
+  transition: .2s;  /* Animação suave para hover e clique */
+}
+/* Efeito quando passa o mouse sobre uma célula */
+.cell:hover { 
+  background: #0e172a; 
+  transform: translateY(-1px);  /* Leve elevação */
+}
+/* Efeito quando clica em uma célula */
+.cell:active { 
+  transform: translateY(0);  /* Volta à posição normal */
+}
+
+/* Célula com X - aplica a cor vermelha */
+.cell.x { 
+  color: var(--x); 
+}
+
+/* Célula com O - aplica a cor azul */
+.cell.o { 
+  color: var(--o); 
+}
+
+/* Célula que faz parte da combinação vencedora */
+.cell.win { 
+  outline: 2px solid var(--accent);  /* Destaca com contorno verde */
+}
+
+/* Área de controles (botão de reiniciar e toggle) */
+.controls {
+  margin-top: 16px;
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  flex-wrap: wrap;  /* Permite quebra de linha em telas pequenas */
+  gap: 10px;
+}
+
+/* Botão de reiniciar o jogo */
+button.reset {
+  padding: 10px 14px;
+  background: #111827;
+  color: var(--ink);
+  border: 1px solid #374151;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+/* Efeito hover no botão */
+button.reset:hover { 
+  background: #0b1220; 
+}
+
+/* Estilo do toggle (checkbox) para alternar quem começa */
+label.toggle { 
+  color: var(--muted); 
+  font-size: 14px; 
+  display: flex; 
+  gap: 8px; 
+}
+
+/* Rodapé com dica para o usuário */
+.footer { 
+  margin-top: 16px; 
+  color: var(--muted); 
+  font-size: 12px; 
+  text-align: center; 
+}

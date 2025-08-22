@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <!-- Configurações básicas do documento -->
+  <meta charset="UTF-8" />  <!-- Define que usaremos caracteres especiais brasileiros -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />  <!-- Faz o site ficar bonito no celular -->
+  <title>Jogo da Velha</title>  <!-- Título que aparece na aba do navegador -->
+  <link rel="stylesheet" href="style.css" />  <!-- Pega o estilo do arquivo CSS -->
+</head>
+<body>
+  <!-- Container principal que envolve todo o conteúdo -->
+  <div class="wrapper">
+    <!-- Cartão que contém o jogo - role="application" ajuda leitores de tela a entenderem que é um aplicativo -->
+    <div class="card" role="application" aria-label="Jogo da Velha">
+      <h1>Jogo da Velha</h1>  <!-- Título principal do jogo -->
+      <div class="subtitle">O famoso Jogo da Velha (TIC-TAC-TOE)</div>  <!-- Subtítulo maneiro -->
+
+      <!-- Área que mostra o status do jogo -->
+      <div class="status" id="status">
+        <div class="legend">
+          <span>Vez de:</span>
+          <span class="chip x" id="turnMark">X</span>  <!-- Aqui mostra de quem é a vez (X ou O) -->
+        </div>
+        <div class="legend">
+          <span class="chip x">X</span>
+          <span>vs</span>  <!-- Mostra que é X contra O -->
+          <span class="chip o">O</span>
+        </div>
+      </div>
+
+      <!-- Tabuleiro do jogo - role="grid" ajuda leitores de tela -->
+      <div class="board" id="board" role="grid" aria-label="Tabuleiro do jogo">
+        <!-- 9 casas do jogo - cada uma é um botão clicável -->
+        <!-- data-index ajuda o JavaScript a saber qual casa foi clicada -->
+        <button class="cell" data-index="0" aria-label="casa 1" role="gridcell"></button>
+        <button class="cell" data-index="1" aria-label="casa 2" role="gridcell"></button>
+        <button class="cell" data-index="2" aria-label="casa 3" role="gridcell"></button>
+        <button class="cell" data-index="3" aria-label="casa 4" role="gridcell"></button>
+        <button class="cell" data-index="4" aria-label="casa 5" role="gridcell"></button>
+        <button class="cell" data-index="5" aria-label="casa 6" role="gridcell"></button>
+        <button class="cell" data-index="6" aria-label="casa 7" role="gridcell"></button>
+        <button class="cell" data-index="7" aria-label="casa 8" role="gridcell"></button>
+        <button class="cell" data-index="8" aria-label="casa 9" role="gridcell"></button>
+      </div>
+
+      <!-- Área de controles do jogo -->
+      <div class="controls">
+        <!-- Botão para reiniciar o jogo -->
+        <button class="reset" id="reset">🔁 Reiniciar</button>
+        <!-- Checkbox para alternar quem começa o jogo -->
+        <label class="toggle">
+          <input type="checkbox" id="swapStart" />
+          Alternar quem começa (X/O) a cada partida
+        </label>
+      </div>
+
+      <!-- Pequena dica para o usuário no rodapé -->
+      <div class="footer"><small>Dica: pressione a tecla <b>R</b> para reiniciar a partida rápido 🔄</small></div>
+    </div>
+  </div>
+  <!-- Aqui linkamos o arquivo JavaScript que contém a lógica do jogo -->
+  <script src="script.js"></script>
+</body>
+</html>
